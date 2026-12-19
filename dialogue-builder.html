@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>對話建構與 Information Gap 工作單生成器</title>
+  <style>
+    :root{--bg:#f6f7f5;--card:#fff;--text:#1e2421;--muted:#5b6660;--accent:#1d5c4b;--border:#dde3df}
+    *{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,"Noto Sans TC",sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+    .wrap{max-width:940px;margin:0 auto;padding:28px 18px 60px}
+    a.back{color:var(--accent);text-decoration:none;font-size:.9rem;font-weight:600}
+    h1{margin:8px 0 6px;font-size:1.65rem} .sub{color:var(--muted);margin:0 0 20px;font-size:.95rem}
+    .card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px;margin-bottom:16px}
+    textarea,input{width:100%;padding:9px 11px;border:1px solid var(--border);border-radius:9px;font-family:inherit;font-size:.94rem}
+    textarea{min-height:110px}
+    .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+    button{padding:9px 14px;border-radius:9px;border:1px solid var(--accent);background:var(--accent);color:#fff;font-weight:600;cursor:pointer}
+    button.sec{background:#fff;color:var(--accent)}
+    .ab{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .sheet{border:2px dashed var(--accent);border-radius:12px;padding:16px;background:#fff}
+    table{width:100%;border-collapse:collapse;margin-top:8px;font-size:.92rem}
+    th,td{border:1px solid var(--border);padding:8px;text-align:left}
+    @media print{.no-print{display:none!important} .ab{grid-template-columns:1fr 1fr} body{background:#fff}}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back no-print" href="./index.html">← 返回備課整合入口</a>
+  <h1>06. 對話建構與 Info Gap 工作單生成器</h1>
+  <p class="sub">輸入欄位與內容，自動拆成學生 A／學生 B 互補的資訊差（Information Gap）工作單，支援直接列印。</p>
+  <div class="card no-print">
+    <label>任務主題</label>
+    <input id="title" value="周末看電影與晚餐計畫">
+    <label style="display:block;margin-top:10px">資料項目（每行格式：欄位名稱｜完整資訊）</label>
+    <textarea id="rows"></textarea>
+    <div class="btns">
+      <button onclick="generate()">產生 A/B 資訊差工作單</button>
+      <button class="sec" onclick="fillExample()">載入範例</button>
+      <button class="sec" onclick="window.print()">列印工作單</button>
+    </div>
+  </div>
+  <div id="output" class="ab"></div>
+</div>
+<script>
+function fillExample(){
+  title.value="訂火車票與集合資訊";
+  rows.value="出發日期｜12 月 26 日（星期六）\n高鐵班次｜621 車次\n集合地點｜台北車站南一門\n出發時間｜上午 09:30\n票價｜新台幣 1,490 元\n備註｜記得帶悠遊卡跟外套";
+}
+function generate(){
+  const items = rows.value.split("\n").map(l=>l.trim()).filter(l=>l.includes("｜"));
+  if(!items.length){ output.innerHTML="<div class='card'>請先輸入至少一行「欄位｜資訊」。</div>"; return; }
+  const makeTable = (isA) => items.map((line,idx)=>{
+    const [k,v] = line.split("｜").map(s=>s.trim());
+    const show = isA ? (idx%2===0) : (idx%2===1);
+    return `<tr><th>${k}</th><td>${show ? v : "（請詢問同學填入）"}</td></tr>`;
+  }).join("");
+  output.innerHTML = `
+    <div class="sheet"><h3 style="margin:0 0 6px">學生 A 版：${title.value}</h3><table>${makeTable(true)}</table></div>
+    <div class="sheet"><h3 style="margin:0 0 6px">學生 B 版：${title.value}</h3><table>${makeTable(false)}</table></div>
+  `;
+}
+fillExample(); generate();
+</script>
+</body>
+</html>
