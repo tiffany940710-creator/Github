@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>文化註解與語用情境卡</title>
+  <style>
+    :root{--bg:#f6f7f5;--card:#fff;--text:#1e2421;--muted:#5b6660;--accent:#1d5c4b;--border:#dde3df}
+    *{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,"Noto Sans TC",sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+    .wrap{max-width:900px;margin:0 auto;padding:28px 18px 60px}
+    a.back{color:var(--accent);text-decoration:none;font-size:.9rem;font-weight:600}
+    h1{margin:8px 0 6px;font-size:1.65rem} .sub{color:var(--muted);margin:0 0 20px;font-size:.95rem}
+    .tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+    .tabs button{padding:8px 14px;border-radius:99px;border:1px solid var(--border);background:#fff;cursor:pointer;font-weight:600}
+    .tabs button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+    .card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px;margin-bottom:14px}
+    .bad{color:#a13535;font-weight:600} .good{color:var(--accent);font-weight:600}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="./index.html">← 返回備課整合入口</a>
+  <h1>07. 文化註解與語用情境卡</h1>
+  <p class="sub">拆解 L2 學習者「文法對但場合不對」的語用痛點，可直接投影做分組討論。</p>
+  <div class="tabs" id="tabs"></div>
+  <div id="content"></div>
+</div>
+<script>
+const topics = [
+  { name:"婉拒邀約", scene:"同事約你下班吃飯，但你今天想早點回家休息。",
+    bad:"我不想去，我很累。", good:"不好意思，我今天剛好有事／有點累，下次我再約你！",
+    note:"直接說「不想」在職場或熟人間容易顯得生硬，通常會搭配「不好意思＋理由＋留後路（下次再約）」。" },
+  { name:"收到稱讚", scene:"朋友稱讚你：「你的中文說得真好！」",
+    bad:"對啊，我學得很棒。", good:"哪裡哪裡，我還有很多要學的地方！",
+    note:"傳統華語文化偏重謙虛，近年年輕人也會說「謝謝，你人真好！」，但過度自誇仍較少見。" },
+  { name:"點餐與結帳", scene:"跟長輩或台灣朋友一起吃飯要付錢時。",
+    bad:"直接把錢丟桌上說「我給你一半」。", good:"先口頭說「這餐我請吧！」或詢問「我們怎麼算？」",
+    note:"跟年輕朋友可自然 AA 制（各付各的），但與長輩同行常會有「搶著買單」或對方主動請客的習慣。" },
+  { name:"稱謂禮貌", scene:"在便利商店或餐廳需要叫店員時。",
+    bad:"嘿！服務員！過來一下！", good:"不好意思，請問一下……",
+    note:"台灣日常很少用「服務員」，多半使用「不好意思」搭配輕舉手即可，禮貌又自然。" }
+];
+let current = 0;
+function render(){
+  tabs.innerHTML = topics.map((t,i)=>`<button class="${i===current?'active':''}" onclick="current=${i};render()">${t.name}</button>`).join("");
+  const t = topics[current];
+  content.innerHTML = `
+    <div class="card">
+      <h2 style="margin-top:0">${t.name}</h2>
+      <p><strong>情境：</strong>${t.scene}</p>
+      <p class="bad">⚠ 較生硬的說法：${t.bad}</p>
+      <p class="good">✔ 較道地的說法：${t.good}</p>
+      <p style="margin-bottom:0"><strong>文化註解：</strong>${t.note}</p>
+    </div>
+  `;
+}
+render();
+</script>
+</body>
+</html>
