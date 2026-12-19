@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>漢字記憶與易混字提示卡</title>
+  <style>
+    :root{--bg:#f6f7f5;--card:#fff;--text:#1e2421;--muted:#5b6660;--accent:#1d5c4b;--border:#dde3df}
+    *{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,"Noto Sans TC",sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+    .wrap{max-width:900px;margin:0 auto;padding:28px 18px 60px}
+    a.back{color:var(--accent);text-decoration:none;font-size:.9rem;font-weight:600}
+    h1{margin:8px 0 6px;font-size:1.65rem} .sub{color:var(--muted);margin:0 0 20px;font-size:.95rem}
+    .card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px;margin-bottom:16px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+    .pair{border:1px solid var(--border);border-radius:12px;padding:16px;background:#fafbfa}
+    .chars{font-size:2rem;font-weight:700;letter-spacing:6px;color:var(--accent);margin-bottom:6px}
+    input{padding:9px 12px;border:1px solid var(--border);border-radius:9px;width:100%;max-width:320px;font-size:.95rem}
+    .tag{font-size:.78rem;background:#e8f1ee;color:var(--accent);padding:2px 8px;border-radius:99px;font-weight:600}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="./index.html">← 返回備課整合入口</a>
+  <h1>05. 漢字記憶與易混字提示卡</h1>
+  <p class="sub">針對 L2 學習者常見的「形近字／部件混淆」痛點，快速檢索辨析技巧與記憶口訣。</p>
+  <div class="card">
+    <input id="q" placeholder="搜尋漢字、部首或關鍵字（例如：渴、未、已）">
+  </div>
+  <div id="list" class="grid"></div>
+</div>
+<script>
+const data = [
+  {chars:"喝 / 渴", tag:"部首辨析", tip:"「喝」是口部，用嘴巴喝水；「渴」是水部（氵），口渴需要找水。", ex:"我很渴，想喝一杯冰水。"},
+  {chars:"未 / 末", tag:"筆畫長短", tip:"「未」上短下長（樹枝還沒長完，未來）；「末」上長下短（期末、週末）。", ex:"週末我們討論未來的計畫。"},
+  {chars:"已 / 己 / 巳", tag:"開口大小", tip:"「己」全開（自己）；「已」半開（已經）；「巳」全封（巳時）。", ex:"他已經把自己的房間整理好了。"},
+  {chars:"晴 / 睛 / 請", tag:"形聲字家族", tip:"共同聲旁「青」；日部晴天、目部眼睛、言部請問。", ex:"晴天出門要保護眼睛，請問你有墨鏡嗎？"},
+  {chars:"午 / 牛", tag:"出頭判斷", tip:"「午」上面不出頭（中午）；「牛」上面出頭（像牛角）。", ex:"中午我們去吃牛肉麵。"},
+  {chars:"買 / 賣", tag:"部件增減", tip:"「買」上面沒有「士」，花錢買入；「賣」多一個「士」（像商人出去賣東西）。", ex:"他在市場賣水果，我買了三個蘋果。"}
+];
+function render(){
+  const kw = q.value.trim();
+  const rows = data.filter(d => !kw || (d.chars + d.tip + d.ex + d.tag).includes(kw));
+  list.innerHTML = rows.map(d=>`
+    <article class="pair">
+      <span class="tag">${d.tag}</span>
+      <div class="chars">${d.chars}</div>
+      <p style="margin:6px 0"><strong>記憶法：</strong>${d.tip}</p>
+      <p style="margin:0;color:#5b6660;font-size:.9rem"><strong>例句：</strong>${d.ex}</p>
+    </article>
+  `).join("");
+}
+q.addEventListener("input", render);
+render();
+</script>
+</body>
+</html>
