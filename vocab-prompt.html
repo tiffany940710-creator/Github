@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>生詞簡報製作提示詞生成器</title>
+  <style>
+    :root{--bg:#f6f7f5;--card:#fff;--text:#1e2421;--muted:#5b6660;--accent:#1d5c4b;--border:#dde3df}
+    *{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,"Noto Sans TC",sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+    .wrap{max-width:900px;margin:0 auto;padding:28px 18px 60px}
+    a.back{color:var(--accent);text-decoration:none;font-size:.9rem;font-weight:600}
+    h1{margin:8px 0 6px;font-size:1.65rem} .sub{color:var(--muted);margin:0 0 20px;font-size:.95rem}
+    .card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px;margin-bottom:16px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+    label{display:block;font-size:.86rem;font-weight:600;margin-bottom:4px}
+    input,select,textarea{width:100%;padding:9px 11px;border:1px solid var(--border);border-radius:9px;font-size:.94rem;font-family:inherit}
+    textarea{min-height:92px;resize:vertical}
+    .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+    button{padding:9px 14px;border-radius:9px;border:1px solid var(--accent);background:var(--accent);color:#fff;font-weight:600;cursor:pointer}
+    button.sec{background:#fff;color:var(--accent)}
+    pre{white-space:pre-wrap;background:#f2f5f3;border:1px solid var(--border);padding:14px;border-radius:10px;font-size:.9rem;margin:0;min-height:160px}
+    .msg{color:var(--accent);font-size:.85rem;margin-left:8px}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="./index.html">← 返回備課整合入口</a>
+  <h1>01. 生詞簡報製作提示詞生成器</h1>
+  <p class="sub">輸入目標生詞與學習者背景，一鍵產出可直接貼入 ChatGPT / Gemini / Gamma 的簡報指令。</p>
+  <div class="card">
+    <div class="grid">
+      <div><label>課程主題</label><input id="topic" placeholder="例如：點餐與飲食偏好"></div>
+      <div><label>學習程度</label>
+        <select id="level">
+          <option value="入門級 (Novice / A1)">入門級 (A1)</option>
+          <option value="基礎級 (Basic / A2)">基礎級 (A2)</option>
+          <option value="進階級 (Intermediate / B1)" selected>進階級 (B1)</option>
+          <option value="高階級 (High / B2+)">高階級 (B2+)</option>
+        </select>
+      </div>
+      <div><label>學生母語背景</label><input id="l1" placeholder="例如：英語 / 日語 / 越南語"></div>
+      <div><label>簡報頁數</label><input id="slides" type="number" value="10" min="4" max="30"></div>
+    </div>
+    <div style="margin-top:12px">
+      <label>目標生詞（一行一詞或逗號分隔）</label>
+      <textarea id="words" placeholder="預約、菜單、素食、辣、推薦、結帳"></textarea>
+    </div>
+    <div class="btns">
+      <button onclick="generate()">生成簡報提示詞</button>
+      <button class="sec" onclick="fillExample()">載入範例</button>
+      <button class="sec" onclick="copyOut()">複製結果</button>
+      <span id="msg" class="msg"></span>
+    </div>
+  </div>
+  <div class="card">
+    <label>生成結果</label>
+    <pre id="out">尚未生成。請填寫資料後點擊「生成簡報提示詞」。</pre>
+  </div>
+</div>
+<script>
+function fillExample(){
+  topic.value="台灣夜市點餐"; level.value="基礎級 (Basic / A2)"; l1.value="英語、日語混合班"; slides.value=10;
+  words.value="夜市、攤位、香、辣、不要香菜、推薦、多少錢、外帶、內用";
+}
+function generate(){
+  const list = words.value.trim() || "（請填入生詞）";
+  out.textContent = `你是一位擁有 10 年教學經驗的對外華語（TCSL）教材設計師。
+請為主題「${topic.value \vert{}\vert{} "日常會話"}」設計一份共 ${slides.value || 10} 頁的生詞教學簡報大綱與投影片文字。
+
+【學習者背景】
+- 華語程度：${level.value}
+- 學生母語：${l1.value || "多元母語"}
+- 目標生詞：${list}
+
+【簡報結構要求】
+1. 封面頁：主題標題、學習目標（Can-Do Statement，簡短具體）。
+2. 生詞導入頁（每個生詞皆需包含）：繁體漢字、漢語拼音、詞性、簡明英文/母語對照提示、1 句生活化短例句、1 個建議配圖畫面描述。
+3. 易混詞或母語負遷移提醒頁：指出「${l1.value || "學習者"}」最容易誤用的 2 個生詞並做對比。
+4. 互動操練頁：設計 1 個快問快答配對題＋1 個兩人情境開口任務。
+5. 總結與回家作業頁：今日核心生詞清單＋1 個 1 分鐘錄音任務。
+
+請用「第 X 頁：標題」的格式輸出，內容精簡適合直接放上投影片，並另附老師口頭引導備忘。`;
+  msg.textContent="已生成";
+}
+function copyOut(){
+  navigator.clipboard.writeText(out.textContent).then(()=>msg.textContent="已複製到剪貼簿");
+}
+</script>
+</body>
+</html>
