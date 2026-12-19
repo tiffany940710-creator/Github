@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>課堂教案與備課檢核表</title>
+  <style>
+    :root{--bg:#f6f7f5;--card:#fff;--text:#1e2421;--muted:#5b6660;--accent:#1d5c4b;--border:#dde3df}
+    *{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,"Noto Sans TC",sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+    .wrap{max-width:900px;margin:0 auto;padding:28px 18px 60px}
+    a.back{color:var(--accent);text-decoration:none;font-size:.9rem;font-weight:600}
+    h1{margin:8px 0 6px;font-size:1.65rem} .sub{color:var(--muted);margin:0 0 20px;font-size:.95rem}
+    .card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px;margin-bottom:16px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+    label{display:block;font-size:.86rem;font-weight:600;margin-bottom:4px}
+    input,textarea{width:100%;padding:8px 10px;border:1px solid var(--border);border-radius:8px;font-family:inherit}
+    table{width:100%;border-collapse:collapse;margin-top:8px}
+    th,td{border:1px solid var(--border);padding:8px;text-align:left;vertical-align:top}
+    .btns{display:flex;gap:8px;margin-top:12px}
+    button{padding:9px 14px;border-radius:9px;border:1px solid var(--accent);background:var(--accent);color:#fff;font-weight:600;cursor:pointer}
+    button.sec{background:#fff;color:var(--accent)}
+    @media print{.no-print{display:none!important} body{background:#fff}}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back no-print" href="./index.html">← 返回備課整合入口</a>
+  <h1>08. 課堂教案與備課檢核表</h1>
+  <p class="sub">統整 50 分鐘課堂流程、教學目標與檢核勾選，可直接列印或存成 PDF。</p>
+  <div class="card">
+    <div class="grid">
+      <div><label>單元名稱</label><input value="第 3 課：台灣夜市點餐"></div>
+      <div><label>班級程度</label><input value="基礎級 (A2)"></div>
+      <div><label>總時長（分鐘）</label><input value="50 分鐘"></div>
+    </div>
+    <div style="margin-top:12px"><label>學習目標（Can-Do）</label><input value="學生能聽懂並使用點餐句型、詢問辣度與外帶／內用。"></div>
+  </div>
+  <div class="card">
+    <table>
+      <tr><th style="width:90px">時間</th><th style="width:140px">教學步驟</th><th>活動內容與搭配工具</th></tr>
+      <tr><td>5 min</td><td>暖身導入</td><td>用 <code>visual-prompt.html</code> 示意圖引導學生猜主題。</td></tr>
+      <tr><td>12 min</td><td>生詞教學</td><td>搭配 <code>vocab-prompt.html</code> 產出的簡報帶讀與例句。</td></tr>
+      <tr><td>12 min</td><td>語法操練</td><td>使用 <code>grammar-prompt.html</code> 偏誤對比與替換練習。</td></tr>
+      <tr><td>15 min</td><td>交際任務</td><td>發放 <code>dialogue-builder.html</code> A/B 資訊差工作單。</td></tr>
+      <tr><td>6 min</td><td>檢核總結</td><td>用 <code>quiz-generator.html</code> 做 3 題快速檢核與文化提醒。</td></tr>
+    </table>
+    <div class="btns no-print">
+      <button onclick="window.print()">列印／存為 PDF</button>
+    </div>
+  </div>
+  <div class="card no-print">
+    <label>課前快速檢核</label>
+    <p style="margin:6px 0"><input type="checkbox" style="width:auto"> 已移除所有姓名與學號資訊</p>
+    <p style="margin:6px 0"><input type="checkbox" style="width:auto"> 工作單與測驗卷已測試列印排版</p>
+    <p style="margin:6px 0"><input type="checkbox" style="width:auto"> 已準備備用範例供現場展示</p>
+  </div>
+</div>
+</body>
+</html>
