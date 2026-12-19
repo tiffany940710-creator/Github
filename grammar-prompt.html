@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>語法點簡報製作提示詞生成器</title>
+  <style>
+    :root{--bg:#f6f7f5;--card:#fff;--text:#1e2421;--muted:#5b6660;--accent:#1d5c4b;--border:#dde3df}
+    *{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,"Noto Sans TC",sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+    .wrap{max-width:900px;margin:0 auto;padding:28px 18px 60px}
+    a.back{color:var(--accent);text-decoration:none;font-size:.9rem;font-weight:600}
+    h1{margin:8px 0 6px;font-size:1.65rem} .sub{color:var(--muted);margin:0 0 20px;font-size:.95rem}
+    .card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px;margin-bottom:16px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+    label{display:block;font-size:.86rem;font-weight:600;margin-bottom:4px}
+    input,select,textarea{width:100%;padding:9px 11px;border:1px solid var(--border);border-radius:9px;font-size:.94rem;font-family:inherit}
+    textarea{min-height:80px;resize:vertical}
+    .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+    button{padding:9px 14px;border-radius:9px;border:1px solid var(--accent);background:var(--accent);color:#fff;font-weight:600;cursor:pointer}
+    button.sec{background:#fff;color:var(--accent)}
+    pre{white-space:pre-wrap;background:#f2f5f3;border:1px solid var(--border);padding:14px;border-radius:10px;font-size:.9rem;margin:0;min-height:160px}
+    .msg{color:var(--accent);font-size:.85rem;margin-left:8px}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="./index.html">← 返回備課整合入口</a>
+  <h1>02. 語法點簡報製作提示詞生成器</h1>
+  <p class="sub">納入「情境導入 → 形式規則 → 偏誤對比 → 分層操練」結構的語法教學簡報指令。</p>
+  <div class="card">
+    <div class="grid">
+      <div><label>目標語法點</label><input id="pattern" placeholder="例如：把字句 / 除了…以外…"></div>
+      <div><label>學習程度</label>
+        <select id="level">
+          <option>入門級 (A1)</option><option>基礎級 (A2)</option>
+          <option selected>進階級 (B1)</option><option>高階級 (B2+)</option>
+        </select>
+      </div>
+      <div><label>課堂時間（分鐘）</label><input id="mins" type="number" value="25"></div>
+      <div><label>常見偏誤提醒</label><input id="error" placeholder="例如：忘記把字句後的補語"></div>
+    </div>
+    <div style="margin-top:12px">
+      <label>教學情境與想帶入的詞彙</label>
+      <textarea id="ctx" placeholder="例如：整理房間、搬家；詞彙：桌子、箱子、放在、打開"></textarea>
+    </div>
+    <div class="btns">
+      <button onclick="generate()">生成語法提示詞</button>
+      <button class="sec" onclick="fillExample()">載入範例</button>
+      <button class="sec" onclick="copyOut()">複製結果</button>
+      <span id="msg" class="msg"></span>
+    </div>
+  </div>
+  <div class="card">
+    <label>生成結果</label>
+    <pre id="out">尚未生成。</pre>
+  </div>
+</div>
+<script>
+function fillExample(){
+  pattern.value="S + 把 + O + V + 其他成分（處置句）"; level.value="進階級 (B1)"; mins.value=30;
+  error.value="漏掉動詞後補語（例如：*我把書看）、誤用否定詞位置"; ctx.value="室友一起整理客廳；桌子、咖啡、鑰匙、垃圾、拿走、放好";
+}
+function generate(){
+  out.textContent=`你是一位專精二語習得（SLA）的華語語法教師。
+請為語法點「${pattern.value || "目標句型"}」設計一份 ${mins.value || 25} 分鐘的課堂簡報內容（程度：${level.value}）。
+
+【教學情境與詞彙】${ctx.value || "生活化高頻情境"}
+【需處理的典型偏誤】${error.value || "請列出 2 個最常見 L2 偏誤"}
+
+請嚴格依以下 PPP + 偏誤對比架構輸出每頁簡報：
+1. 情境導入頁：用 3 句以內的自然對話呈現目標語法，讓學生先「看見意義」。
+2. 結構歸納頁：用視覺化公式方塊列出肯定式、否定式、疑問式。
+3. 語意與限制條件頁：用白話說明「什麼時候用／什麼時候不能用」。
+4. 偏誤診斷頁（改錯題）：列出 3 題「❌ 常見錯句 → ✅ 正確說法」並附一句簡短原因。
+5. 機械操練（控制型）：3 題替換或重組練習。
+6. 交際產出（自由型）：設計 1 個兩人任務，逼出學生自然使用「${pattern.value || "該句型"}」。`;
+  msg.textContent="已生成";
+}
+function copyOut(){ navigator.clipboard.writeText(out.textContent).then(()=>msg.textContent="已複製到剪貼簿"); }
+</script>
+</body>
+</html>
